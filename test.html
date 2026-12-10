@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHEVORA — Official Portal</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141822;
+      --card-2: #1b2030;
+      --text: #f3f5f9;
+      --muted: #9aa3b8;
+      --accent: #e09f3e;
+      --accent-2: #f4c95d;
+      --success: #22c55e;
+      --warning: #eab308;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #181e2e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; color: var(--accent-2); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .badge.admin { border-color: var(--accent); color: var(--accent-2); }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+    }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-success { background: var(--success); color: #07130b; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--accent-2); }
+    h3 { font-size: 1rem; margin-bottom: 8px; }
+    p.muted { color: var(--muted); font-size: 0.9rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .plan-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-box.selected { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+    .price { font-size: 1.3rem; font-weight: 800; color: var(--accent-2); }
+
+    .payment-details {
+      background: var(--card-2);
+      border: 1px dashed rgba(244, 201, 93, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .timer-box {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .timer-clock { font-size: 1.25rem; font-weight: 800; color: var(--warning); font-variant-numeric: tabular-nums; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-pending { background: rgba(234, 179, 8, 0.18); color: #fde047; }
+    .status-approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .status-rejected { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+    .order-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-thumb {
+      max-width: 240px;
+      max-height: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      z-index: 999;
+      display: none;
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">SHEVORA</div>
+        <div class="brand-sub">Official Member & Order Portal</div>
+      </div>
+      <div class="user-bar" id="userBar">
+        <span class="badge" id="authStatusBadge">Not Signed In</span>
+        <button class="btn-secondary btn-sm hidden" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <!-- AUTH SECTION -->
+    <section class="card" id="authSection">
+      <div class="tabs">
+        <button class="btn-primary btn-sm" id="tabLoginBtn">Login</button>
+        <button class="btn-secondary btn-sm" id="tabRegisterBtn">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <h2>Account Login</h2>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">Login</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="hidden">
+        <h2>Create New Account</h2>
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required placeholder="Your full name" />
+        </div>
+        <div class="field">
+          <label for="regPhone">Phone / WhatsApp Number</label>
+          <input type="tel" id="regPhone" required placeholder="03XXXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password (min 6 characters)</label>
+          <input type="password" id="regPassword" minlength="6" required placeholder="Create password" />
+        </div>
+        <button type="submit" class="btn-primary" id="registerSubmitBtn">Register</button>
+      </form>
+    </section>
+
+    <!-- MAIN PORTAL (SHOWN WHEN LOGGED IN) -->
+    <div id="portalSection" class="hidden">
+      <!-- STEP 1 & 2: PACKAGE + JAZZCASH PAYMENT -->
+      <section class="card">
+        <h2>1. Select Package & Send JazzCash Payment</h2>
+        <p class="muted" style="margin-bottom:14px;">
+          Package chunein, neeche diye gaye JazzCash account par payment bhejein, screenshot attach karein, aur submit karein. Submit ke baad <strong>4 hours</strong> ka pending timer chalega.
+        </p>
+
+        <div class="grid-3" id="plansGrid" style="margin-bottom:16px;">
+          <div class="plan-box selected" data-plan="Starter Plan" data-amount="1000">
+            <div>
+              <h3>Starter Plan</h3>
+              <p class="muted">Essential access & manual verification</p>
+            </div>
+            <div>
+              <div class="price">PKR 1,000</div>
+              <button type="button" class="btn-secondary btn-sm select-plan-btn" style="margin-top:8px;width:100%;">Selected</button>
+            </div>
+          </div>
+
+          <div class="plan-box" data-plan="Growth Plan" data-amount="2500">
+            <div>
+              <h3>Growth Plan</h3>
+              <p class="muted">Expanded features & priority review</p>
+            </div>
+            <div>
+              <div class="price">PKR 2,500</div>
+              <button type="button" class="btn-secondary btn-sm select-plan-btn" style="margin-top:8px;width:100%;">Select Plan</button>
+            </div>
+          </div>
+
+          <div class="plan-box" data-plan="Elite Plan" data-amount="5000">
+            <div>
+              <h3>Elite Plan</h3>
+              <p class="muted">Full access for dedicated members</p>
+            </div>
+            <div>
+              <div class="price">PKR 5,000</div>
+              <button type="button" class="btn-secondary btn-sm select-plan-btn" style="margin-top:8px;width:100%;">Select Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-details">
+          <h3>JazzCash Official Account Details</h3>
+          <p class="muted">Account Title: <strong>Shagufta Parveen</strong></p>
+          <div class="copy-row">
+            <div>
+              <span class="muted">JazzCash Number: </span>
+              <strong id="jazzcashNumber" style="font-size:1.05rem;color:var(--accent-2);">03709209740</strong>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="copyNumberBtn">Copy Number</button>
+          </div>
+        </div>
+
+        <form id="paymentForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="selectedPlanInput">Selected Package</label>
+              <input type="text" id="selectedPlanInput" readonly value="Starter Plan (PKR 1,000)" />
+            </div>
+            <div class="field">
+              <label for="senderAccount">Aapka Sender Number / Name</label>
+              <input type="text" id="senderAccount" required placeholder="e.g. 0300XXXXXXX - Ali" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="txId">JazzCash Transaction ID (TID) / Note</label>
+              <input type="text" id="txId" required placeholder="Enter TID or payment reference" />
+            </div>
+            <div class="field">
+              <label for="receiptFile">Payment Screenshot (Required)</label>
+              <input type="file" id="receiptFile" accept="image/*" required />
+            </div>
+          </div>
+
+          <div id="previewBox" class="hidden" style="margin-bottom:12px;">
+            <span class="muted">Screenshot Preview:</span>
+            <img id="receiptPreview" class="receipt-thumb" alt="Receipt Preview" />
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitPaymentBtn">I Have Paid — Submit & Start 4h Timer</button>
+        </form>
+      </section>
+
+      <!-- USER ORDERS & 4-HOUR TIMER -->
+      <section class="card">
+        <h2>2. My Orders & 4-Hour Approval Status</h2>
+        <div id="myOrdersList">
+          <p class="muted">Loading your orders...</p>
+        </div>
+      </section>
+
+      <!-- ADMIN APPROVAL PANEL (ONLY FOR mohtarmakahu@gmail.com) -->
+      <section class="card hidden" id="adminSection">
+        <h2>Admin Approval Panel (Shagufta Parveen — Manual Verification)</h2>
+        <p class="muted" style="margin-bottom:14px;">
+          Jab aapke JazzCash (<strong>03709209740</strong>) mein payment aa jaye, screenshot aur TID check kar ke <strong>Approve</strong> dabayein.
+        </p>
+        <div id="adminOrdersList">
+          <p class="muted">Loading all requests...</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      setDoc,
+      updateDoc,
+      query,
+      where,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7Q5BidtUd0mU5leaC1egx7sMsAiGW8go",
+      authDomain: "shevora-official.firebaseapp.com",
+      projectId: "shevora-official",
+      storageBucket: "shevora-official.firebasestorage.app",
+      messagingSenderId: "922981681743",
+      appId: "1:922981681743:web:1f264d34bf7e6d9e60383a",
+      measurementId: "G-1ZFV9KV4MK"
+    };
+
+    const ADMIN_EMAIL = "mohtarmakahu@gmail.com";
+    const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Elements
+    const toastEl = document.getElementById("toast");
+    const authSection = document.getElementById("authSection");
+    const portalSection = document.getElementById("portalSection");
+    const adminSection = document.getElementById("adminSection");
+    const authStatusBadge = document.getElementById("authStatusBadge");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    const selectedPlanInput = document.getElementById("selectedPlanInput");
+    const receiptFileInput = document.getElementById("receiptFile");
+    const previewBox = document.getElementById("previewBox");
+    const receiptPreview = document.getElementById("receiptPreview");
+    const paymentForm = document.getElementById("paymentForm");
+    const submitPaymentBtn = document.getElementById("submitPaymentBtn");
+
+    const myOrdersList = document.getElementById("myOrdersList");
+    const adminOrdersList = document.getElementById("adminOrdersList");
+
+    let currentUser = null;
+    let currentPlan = { name: "Starter Plan", amount: 1000 };
+    let compressedReceiptDataUrl = "";
+    let unsubMyOrders = null;
+    let unsubAdminOrders = null;
+    let cachedMyOrders = [];
+    let cachedAdminOrders = [];
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = isError ? "var(--danger)" : "var(--accent)";
+      toastEl.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toastEl.style.display = "none"; }, 3600);
+    }
+
+    function isAdmin(user) {
+      return !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
+
+    // Auth Tabs
+    tabLoginBtn.addEventListener("click", () => {
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      tabLoginBtn.className = "btn-primary btn-sm";
+      tabRegisterBtn.className = "btn-secondary btn-sm";
+    });
+
+    tabRegisterBtn.addEventListener("click", () => {
+      registerForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      tabRegisterBtn.className = "btn-primary btn-sm";
+      tabLoginBtn.className = "btn-secondary btn-sm";
+    });
+
+    // Register
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      const btn = document.getElementById("registerSubmitBtn");
+      btn.disabled = true;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          name,
+          phone,
+          email: email.toLowerCase(),
+          role: email.toLowerCase() === ADMIN_EMAIL.toLowerCase() ? "admin" : "member",
+          createdAt: Date.now()
+        });
+        showToast("Account ban gaya! Welcome to SHEVORA.");
+        registerForm.reset();
+      } catch (err) {
+        showToast(err.message || "Register karne mein masla aaya.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Login
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast("Successfully logged in!");
+        loginForm.reset();
+      } catch (err) {
+        showToast(err.message || "Login fail ho gaya.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Logged out.");
+    });
+
+    // Copy JazzCash Number
+    document.getElementById("copyNumberBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("03709209740");
+        showToast("JazzCash number 03709209740 copy ho gaya!");
+      } catch {
+        showToast("Number: 03709209740");
+      }
+    });
+
+    // Plan Selection
+    document.querySelectorAll(".plan-box").forEach((box) => {
+      box.addEventListener("click", () => {
+        document.querySelectorAll(".plan-box").forEach((b) => {
+          b.classList.remove("selected");
+          b.querySelector(".select-plan-btn").textContent = "Select Plan";
+        });
+        box.classList.add("selected");
+        box.querySelector(".select-plan-btn").textContent = "Selected";
+
+        const name = box.dataset.plan;
+        const amount = Number(box.dataset.amount);
+        currentPlan = { name, amount };
+        selectedPlanInput.value = `${name} (PKR ${amount.toLocaleString()})`;
+      });
+    });
+
+    // Compress image into base64 for free Firestore storage
+    function compressImage(file, maxWidth = 800, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawIm
