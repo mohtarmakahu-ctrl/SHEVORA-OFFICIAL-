@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHEVORA | Learn • Grow • Shine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      padding-bottom: 85px;
+    }
+    .app-gradient {
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #9333ea 100%);
+    }
+    .app-btn {
+      background: linear-gradient(90deg, #0ea5e9 0%, #7c3aed 100%);
+    }
+    .app-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.08);
+    }
+    .tile-card {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tile-card:active {
+      transform: scale(0.97);
+    }
+    .men-dark-card {
+      background: #111111;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP OFFER BAR -->
+  <div id="promo-strip" class="app-gradient text-white text-xs font-semibold text-center py-2 px-3 shadow-sm">
+    <!-- Auto-updated by JS -->
+  </div>
+
+  <!-- APP HEADER -->
+  <header class="max-w-lg mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+      <div class="w-10 h-10 rounded-2xl app-gradient flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+        S
+      </div>
+      <div>
+        <h1 class="font-extrabold text-lg tracking-wide text-indigo-700 leading-none">SHEVORA</h1>
+        <p class="text-[10px] font-semibold tracking-widest text-slate-500 uppercase mt-0.5">Learn • Grow • Shine</p>
+      </div>
+    </div>
+    <button onclick="switchTab('register')" class="app-btn text-white text-xs font-bold px-4 py-2 rounded-full shadow">
+      Join Now
+    </button>
+  </header>
+
+  <!-- MAIN APP CONTAINER (Mobile-First Like Your Screenshots) -->
+  <main class="max-w-lg mx-auto px-4 pt-2 space-y-5">
+
+    <!-- ==================== 1. HOME / DASHBOARD VIEW ==================== -->
+    <section id="view-home" class="space-y-4">
+      <!-- Main Hero Profile/Brand Card (Like Screenshot 2) -->
+      <div class="app-gradient rounded-3xl p-6 text-white text-center shadow-lg relative overflow-hidden">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-3xl font-extrabold shadow-inner">
+          S
+        </div>
+        <h2 class="text-2xl font-extrabold mt-3 tracking-wide">SHEVORA</h2>
+        <p class="text-xs text-white/90 tracking-widest uppercase mt-0.5">Learn • Grow • Shine</p>
+        <p class="text-xs text-white/85 mt-3 max-w-xs mx-auto leading-relaxed">
+          Online Fashion, Lifestyle & Reselling Platform. Explore collections, learn reselling skills & grow your digital business.
+        </p>
+
+        <div class="mt-5 flex flex-col gap-2.5 max-w-xs mx-auto">
+          <button onclick="switchTab('shop')" class="w-full py-2.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-xs font-bold tracking-wide transition">
+            🛍️ Explore Shopping Collections
+          </button>
+          <button onclick="switchTab('register')" class="w-full py-2.5 rounded-full bg-white text-indigo-700 text-xs font-extrabold tracking-wide shadow transition">
+            🚀 Start Online Business
+          </button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD HEADER BAR (Like Screenshot 1 & 2) -->
+      <div class="app-btn text-white rounded-2xl px-4 py-3 flex items-center gap-2.5 shadow-md">
+        <span class="text-base">⊞</span>
+        <span class="text-xs font-extrabold tracking-widest uppercase">SHEVORA DASHBOARD</span>
+      </div>
+
+      <!-- 3-COLUMN APP ICON GRID (Like Screenshot 1 & 2) -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <button onclick="switchTab('shop'); filterShop('women')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-2">👗</div>
+          <span class="text-xs font-bold text-slate-800">Women Shop</span>
+        </button>
+
+        <button onclick="switchTab('shop'); filterShop('men')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center text-xl mb-2">⌚</div>
+          <span class="text-xs font-bold text-slate-800">Men Shop</span>
+        </button>
+
+        <button onclick="switchTab('business')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-2">💼</div>
+          <span class="text-xs font-bold text-slate-800">Start Work</span>
+        </button>
+
+        <button onclick="switchTab('packages')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl mb-2">🎓</div>
+          <span class="text-xs font-bold text-slate-800">Training</span>
+        </button>
+
+        <button onclick="switchTab('earn')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-2">🎁</div>
+          <span class="text-xs font-bold text-slate-800">Refer 25%</span>
+        </button>
+
+        <button onclick="switchTab('earn')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-2">💰</div>
+          <span class="text-xs font-bold text-slate-800">Your Profit</span>
+        </button>
+
+        <button onclick="switchTab('register')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-2">📝</div>
+          <span class="text-xs font-bold text-slate-800">Register</span>
+        </button>
+
+        <button onclick="switchTab('manage')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-2">➕</div>
+          <span class="text-xs font-bold text-slate-800">Add Product</span>
+        </button>
+
+        <button onclick="switchTab('support')" class="tile-card rounded-2xl p-4 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-2">🎧</div>
+          <span class="text-xs font-bold text-slate-800">Support</span>
+        </button>
+      </div>
+
+      <!-- Quick Transparency Banner -->
+      <div class="app-card rounded-2xl p-4 text-xs text-slate-600 border border-indigo-100">
+        <strong class="text-indigo-700">About SHEVORA:</strong> Educational reselling academy & fashion store. Training provides skill guidance; profits depend on real product sales and verified direct registrations.
+      </div>
+    </section>
+
+    <!-- ==================== 2. SHOPPING COLLECTIONS VIEW ==================== -->
+    <section id="view-shop" class="hidden space-y-4">
+      <div class="app-card rounded-3xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-800">SHEVORA Collections</h2>
+            <p class="text-xs text-slate-500">Sample items (editable via "Add Product" tab)</p>
+          </div>
+          <button onclick="switchTab('manage')" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">
+            + Edit/Add
+          </button>
+        </div>
+
+        <!-- Women vs Men Switcher -->
+        <div class="grid grid-cols-2 gap-2 mt-4 bg-slate-100 p-1 rounded-2xl">
+          <button id="btn-filter-women" onclick="filterShop('women')" class="py-2 rounded-xl text-xs font-bold app-btn text-white shadow">
+            Women's Collection
+          </button>
+          <button id="btn-filter-men" onclick="filterShop('men')" class="py-2 rounded-xl text-xs font-bold text-slate-600">
+            Men's Collection
+          </button>
+        </div>
+
+        <!-- Subcategory Pills -->
+        <div id="subcat-pills" class="flex gap-2 overflow-x-auto py-3 text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Product Cards List -->
+      <div id="products-container" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. START ONLINE BUSINESS VIEW ==================== -->
+    <section id="view-business" class="hidden space-y-4">
+      <div class="app-gradient rounded-3xl p-6 text-white shadow-md">
+        <span class="text-[10px] uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full font-bold">Reselling Guide</span>
+        <h2 class="text-xl font-extrabold mt-2">START YOUR ONLINE BUSINESS WITH SHEVORA</h2>
+        <p class="text-xs text-white/90 mt-2 leading-relaxed">
+          Members choose their own selling price and profit margin while accounting for product cost, delivery charges, and applicable expenses.
+        </p>
+      </div>
+
+      <div class="app-card rounded-3xl p-5 space-y-3">
+        <h3 class="text-sm font-extrabold text-indigo-700 uppercase tracking-wider">9-Step Reselling Process</h3>
+        <div id="steps-list" class="space-y-2.5 text-xs">
+          <!-- Populated by JS -->
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+          <strong>Important:</strong> Training is educational guidance. No guaranteed income, guaranteed sales, or fixed earnings are promised.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TRAINING PACKAGES VIEW ==================== -->
+    <section id="view-packages" class="hidden space-y-4">
+      <div class="app-card rounded-3xl p-5 text-center">
+        <h2 class="text-xl font-extrabold text-slate-800">SHEVORA Training Packages</h2>
+        <p class="text-xs text-slate-500 mt-1">Upgrade or activate your learning package</p>
+        <div id="offer-badge" class="mt-3 inline-block px-4 py-1.5 rounded-full text-xs font-bold">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="packages-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 5. REFER & PROFIT VIEW ==================== -->
+    <section id="view-earn" class="hidden space-y-4">
+      <!-- INVITE • REFER • EARN -->
+      <div class="app-card rounded-3xl p-6 space-y-3">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Direct Reward</span>
+        <h2 class="text-xl font-extrabold text-slate-800">INVITE • REFER • EARN</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          SHEVORA offers a <strong>25% direct referral commission</strong> when an existing member directly refers a new member who successfully pays for a training package.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+          <div class="bg-indigo-50 p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">Starter</p>
+            <p class="text-sm font-extrabold text-indigo-700 mt-0.5">Rs. 125</p>
+          </div>
+          <div class="bg-purple-50 p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">Growth</p>
+            <p class="text-sm font-extrabold text-purple-700 mt-0.5">Rs. 187.50</p>
+          </div>
+          <div class="bg-cyan-50 p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">Elite</p>
+            <p class="text-sm font-extrabold text-cyan-700 mt-0.5">Rs. 312.50</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl text-xs text-slate-600 space-y-1.5">
+          <p class="font-bold text-slate-800">Important Referral Rules:</p>
+          <p>• Paid only after new member's payment is received & verified.</p>
+          <p>• Only direct referrals qualify (1 referrer per registration).</p>
+          <p>• Cancelled or refunded registrations do not qualify.</p>
+          <p>• <strong>No multi-level referral commissions.</strong></p>
+        </div>
+      </div>
+
+      <!-- YOUR SALES • YOUR PROFIT -->
+      <div class="app-card rounded-3xl p-6 space-y-3">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Reselling Margin</span>
+        <h2 class="text-xl font-extrabold text-slate-800">YOUR SALES • YOUR PROFIT</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Members set their own resale selling price and margin. Referral commission and product sales profit are two separate earning methods.
+        </p>
+        <div class="bg-slate-900 text-white p-4 rounded-2xl text-xs space-y-2">
+          <div class="flex justify-between"><span>Product Cost (Example):</span><strong>Rs. 1,000</strong></div>
+          <div class="flex justify-between"><span>Member Selling Price:</span><strong>Rs. 1,300</strong></div>
+          <div class="flex justify-between text-cyan-400 border-t border-white/15 pt-2">
+            <span>Potential Gross Margin:</span><strong>Rs. 300</strong>
+          </div>
+          <p class="text-[10px] text-slate-400 pt-1">Actual profit depends on successful order completion & applicable costs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MEMBER REGISTRATION VIEW (Like Screenshot 3, 6, 8) ==================== -->
+    <section id="view-register" class="hidden space-y-4">
+      <div class="app-card rounded-3xl p-6">
+        <div class="text-center mb-5">
+          <div class="w-12 h-12 mx-auto rounded-2xl app-gradient text-white flex items-center justify-center font-extrabold text-xl shadow">S</div>
+          <h2 class="text-xl font-extrabold text-slate-800 mt-2">Create Member Account</h2>
+          <p class="text-xs text-slate-500">Register for your SHEVORA Training Package</p>
+        </div>
+
+        <form id="member-reg-form" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" id="f-name" required placeholder="e.g. Ayesha Khan" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">WhatsApp Number *</label>
+            <input type="tel" id="f-whatsapp" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email Address *</label>
+            <input type="email" id="f-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Selected Training Package *</label>
+            <select id="f-package" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="Starter Package">Starter Package</option>
+              <option value="Growth Package" selected>Growth Package</option>
+              <option value="Elite Package">Elite Package</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Referral Member ID or Code (Optional)</label>
+            <input type="text" id="f-ref" placeholder="Enter direct referrer ID/code" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <!-- Payment Confirmation Box (Like Screenshot 3 & 6, Zero Fake Numbers) -->
+          <div class="bg-slate-900 text-white p-4 rounded-2xl space-y-2">
+            <p class="text-amber-400 font-bold">⚠️ Payment Confirmation</p>
+            <p class="text-[11px] text-slate-300">
+              Official Account: <span class="text-white font-semibold">[PLACEHOLDER: Insert Your Official EasyPaisa / Bank Title & Number]</span>
+            </p>
+            <input type="text" id="f-trx" required placeholder="Enter Transaction ID / Payment Reference *" class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none" />
+          </div>
+
+          <label class="flex items-start gap-2 text-[11px] text-slate-600 pt-1">
+            <input type="checkbox" required class="mt-0.5 accent-indigo-600" />
+            <span>I understand training is educational guidance without guaranteed income and agree to SHEVORA's Terms & Conditions.</span>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 rounded-full app-btn text-white font-extrabold text-sm shadow-lg">
+            Register Now →
+          </button>
+        </form>
+
+        <div id="reg-success" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs text-center font-semibold"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EASY PRODUCT MANAGER (No-Code Add/Delete Products!) ==================== -->
+    <section id="view-manage" class="hidden space-y-4">
+      <div class="app-card rounded-3xl p-6 space-y-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Easy Store Editor</span>
+          <h2 class="text-lg font-extrabold text-slate-800 mt-2">Add Your Own Products</h2>
+          <p class="text-xs text-slate-500">Add product name, price, category & image below—no coding needed!</p>
+        </div>
+
+        <form id="add-product-form" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Section *</label>
+              <select id="p-section" onchange="updateSubcatOptions()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <option value="women">Women's Collection</option>
+                <option value="men">Men's Collection</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Category *</label>
+              <select id="p-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200"></select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Product Name *</label>
+            <input type="text" id="p-name" required placeholder="e.g. Luxury Velvet Handbag" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Actual Price *</label>
+              <input type="tex
